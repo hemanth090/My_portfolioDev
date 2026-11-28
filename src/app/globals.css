@@ -220,6 +220,72 @@ html.lenis body {
   }
 }
 
+/* The footer meadow layer. */
+.footer-dot-field {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-dot-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.58;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  filter: saturate(1.05) contrast(1.05);
+  transform: translate3d(0, 0, 0) scale(1.03);
+  animation: footer-meadow-drift 18s ease-in-out infinite;
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  -webkit-mask-image: linear-gradient(
+    to top,
+    black 0%,
+    black 62%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to top, black 0%, black 62%, transparent 100%);
+}
+
+.dark .footer-dot-image {
+  mix-blend-mode: screen;
+  opacity: 0.42;
+}
+
+.footer-dot-field[data-hover="true"] .footer-dot-image {
+  opacity: 0.84;
+  transform: translate3d(var(--meadow-x, 0px), var(--meadow-y, 0px), 0)
+    scale(1.06);
+  animation-play-state: paused;
+}
+
+.dark .footer-dot-field[data-hover="true"] .footer-dot-image {
+  opacity: 0.66;
+}
+
+@keyframes footer-meadow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(6px, -3px, 0) scale(1.045);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-dot-image {
+    animation: none;
+    transition: none;
+  }
+}
+
 @media (min-width: 640px) {
   .contact-links-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -63,6 +63,8 @@ to `public/data/github.json` by `scripts/fetch-github.mjs`.
   turned on.
 - The hero dot field blends `/images/hero-dot-field.webp` behind the existing
   interactive canvas; it drifts slowly and responds to pointer movement.
+- The footer dot field blends `/images/footer-meadow.webp` the same way, with a
+  hover parallax and opacity reveal, inside the existing footer height.
 - Page order is Hero, About, Experience, Projects, Skills, Activity,
   Achievements, Education & Certifications, Areas of focus/CTA, Contact, Footer.
 - The top Connect strip is gone. A dedicated Contact section with Email,

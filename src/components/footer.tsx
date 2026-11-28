@@ -1,3 +1,4 @@
+import { FooterDots } from "@/components/home/footer-dots";
 import { PROFILE } from "@/content/profile";
 
 export function Footer() {
@@ -20,7 +21,7 @@ export function Footer() {
       </div>
       <div aria-hidden className="bg-border h-px w-full shrink-0" />
       <div className="screen-line-bottom relative w-full py-2">
-        <div className="flex h-28 min-h-20 w-full items-center justify-center bg-[length:10px_10px] bg-center bg-[radial-gradient(var(--dot)_1px,transparent_0)] px-1.5 [--dot:color-mix(in_oklab,var(--color-zinc-400)_60%,transparent)] mask-x-from-95% mask-y-from-90% sm:h-32 dark:[--dot:color-mix(in_oklab,var(--color-zinc-600)_60%,transparent)]" />
+        <FooterDots />
       </div>
     </footer>
   );
